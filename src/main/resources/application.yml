@@ -1,0 +1,34 @@
+ratelimiter:
+  default-capacity: 60
+  default-refill-tokens: 60
+  default-refill-period: 1m
+  bucket-ttl: 10m
+  cleanup-interval: PT60S
+  clients:
+    customerA:
+      capacity: 100
+      refill-tokens: 100
+      refill-period: 1m
+    customerB:
+      capacity: 1000
+      refill-tokens: 1000
+      refill-period: 1m
+    customerC:
+      capacity: 10
+      refill-tokens: 10
+      refill-period: 1s
+  alerts:
+    rejection-rate-threshold: 0.5
+    min-requests-for-rejection-alert: 20
+    max-tracked-clients: 10000
+    check-interval: PT60S
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
